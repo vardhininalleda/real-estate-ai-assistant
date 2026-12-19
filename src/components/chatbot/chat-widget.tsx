@@ -31,6 +31,14 @@ export function ChatWidget() {
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
+  // Open the assistant automatically on first load, shortly after paint so the
+  // page renders first and the panel animates in. Deferred to avoid a
+  // synchronous setState in the effect body.
+  React.useEffect(() => {
+    const t = setTimeout(() => setOpen(true), 600);
+    return () => clearTimeout(t);
+  }, []);
+
   React.useEffect(() => {
     if (open) {
       const t = setTimeout(() => inputRef.current?.focus(), 120);
