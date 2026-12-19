@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for Vanabhoomi Estates (placeholder real-estate brand).
+  Visual direction: warm, grounded, premium. Evergreen primary + sand/stone
+  neutrals + brass accent. HSL triplets consumed via hsl(var(--token)).
+*/
+
+:root {
+  --background: 40 33% 98%;
+  --foreground: 155 14% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 155 14% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 155 14% 12%;
+
+  --primary: 156 40% 18%;
+  --primary-foreground: 42 44% 96%;
+
+  --secondary: 40 22% 92%;
+  --secondary-foreground: 156 30% 16%;
+
+  --muted: 40 18% 93%;
+  --muted-foreground: 150 8% 40%;
+
+  --accent: 36 54% 50%;
+  --accent-foreground: 40 44% 98%;
+
+  --destructive: 0 62% 46%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 152 46% 34%;
+  --success-foreground: 0 0% 100%;
+
+  --border: 40 14% 86%;
+  --input: 40 14% 84%;
+  --ring: 156 40% 24%;
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: 156 18% 7%;
+  --foreground: 42 30% 94%;
+
+  --card: 156 16% 10%;
+  --card-foreground: 42 30% 94%;
+
+  --popover: 156 16% 10%;
+  --popover-foreground: 42 30% 94%;
+
+  --primary: 150 36% 62%;
+  --primary-foreground: 156 30% 10%;
+
+  --secondary: 156 12% 16%;
+  --secondary-foreground: 42 30% 94%;
+
+  --muted: 156 10% 15%;
+  --muted-foreground: 150 10% 64%;
+
+  --accent: 36 52% 56%;
+  --accent-foreground: 156 30% 10%;
+
+  --destructive: 0 56% 54%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 152 42% 52%;
+  --success-foreground: 156 30% 10%;
+
+  --border: 156 10% 20%;
+  --input: 156 10% 22%;
+  --ring: 150 36% 55%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle entrance used by marketing sections (progressive enhancement). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
