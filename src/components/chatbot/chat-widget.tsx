@@ -8,9 +8,12 @@ import {
   RefreshCw,
   Sparkles,
   BotMessageSquare,
+  Code2,
+  ExternalLink,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 import { useChat } from "./use-chat";
 import type { ChatMessage } from "@/types";
 
@@ -121,6 +124,21 @@ export function ChatWidget() {
             </button>
           </div>
         </header>
+
+        {/* Built-by credit */}
+        <a
+          href={siteConfig.author.portfolio}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center justify-center gap-1.5 border-b bg-secondary/60 px-3 py-1.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Code2 className="size-3" />
+          Portfolio demo built by
+          <span className="font-semibold text-foreground">
+            {siteConfig.author.name}
+          </span>
+          <ExternalLink className="size-3" />
+        </a>
 
         {/* Messages */}
         <div

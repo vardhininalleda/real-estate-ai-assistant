@@ -16,7 +16,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("scroll-mt-20 py-16 sm:py-20 lg:py-24", className)}
+      className={cn("scroll-mt-28 py-16 sm:py-20 lg:py-24", className)}
     >
       <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", containerClassName)}>
         {children}

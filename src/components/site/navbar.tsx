@@ -29,10 +29,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 transition-colors duration-300",
+        "relative z-30 transition-colors duration-300",
         scrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-background/60 backdrop-blur-sm",
+          ? "border-b border-border bg-background/90 backdrop-blur-md"
+          : "border-b border-border/60 bg-background/80 backdrop-blur-sm",
       )}
     >
       <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">

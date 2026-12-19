@@ -14,8 +14,10 @@ import { ChatWidget } from "@/components/chatbot/chat-widget";
 export default function Home() {
   return (
     <>
-      <TopBanner />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <TopBanner />
+        <Navbar />
+      </div>
       <main>
         <Hero />
         <Overview />
