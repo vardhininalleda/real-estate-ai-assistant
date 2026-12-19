@@ -10,7 +10,7 @@ import {
 } from "./types";
 
 const apiKey = process.env.GEMINI_API_KEY;
-const chatModel = process.env.GEMINI_CHAT_MODEL || "gemini-2.0-flash";
+const chatModel = process.env.GEMINI_CHAT_MODEL || "gemini-3.5-flash-lite";
 const embeddingModel = process.env.GEMINI_EMBEDDING_MODEL || "text-embedding-004";
 
 let client: GoogleGenerativeAI | null = null;

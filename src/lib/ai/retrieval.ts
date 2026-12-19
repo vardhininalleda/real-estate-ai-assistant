@@ -97,14 +97,21 @@ async function getVectorIndex(): Promise<VectorIndex | null> {
 }
 
 /**
+ * Vector search is opt-in. The knowledge base is small, so lexical retrieval is
+ * accurate and — importantly on a free AI tier — spends no embedding quota,
+ * leaving it all for chat. Enable embeddings with ENABLE_VECTOR_SEARCH=true.
+ */
+const vectorSearchEnabled = process.env.ENABLE_VECTOR_SEARCH === "true";
+
+/**
  * Retrieve the most relevant KB chunks for a query. Uses the in-memory vector
- * index when embeddings are available, otherwise lexical scoring.
+ * index when enabled and embeddings are available, otherwise lexical scoring.
  */
 export async function retrieve(
   query: string,
   k = 4,
 ): Promise<{ matches: KbMatch[]; mode: "vector" | "lexical" }> {
-  const embedder = getEmbeddingProvider();
+  const embedder = vectorSearchEnabled ? getEmbeddingProvider() : null;
   if (embedder) {
     try {
       const index = await getVectorIndex();

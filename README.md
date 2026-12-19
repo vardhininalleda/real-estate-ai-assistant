@@ -35,7 +35,7 @@ an in-repo knowledge base. Built as a portfolio showcase with Next.js 16.
 | Framework | Next.js 16 (App Router, Server Components) |
 | Language | TypeScript |
 | UI | Tailwind CSS v4, shadcn-style components, Lucide icons |
-| AI (chat) | Provider-independent: Google Gemini (`gemini-2.0-flash`) or Groq (`llama-3.3-70b`) |
+| AI (chat) | Provider-independent: Google Gemini (`gemini-3.5-flash-lite`) or Groq (`llama-3.3-70b`) |
 | AI (retrieval) | Gemini embeddings (`text-embedding-004`) with an in-memory vector index; lexical fallback when no key |
 | Validation | Zod |
 | Tests | Vitest |

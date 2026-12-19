@@ -31,7 +31,9 @@ const RATE_LIMIT_MESSAGE = `We're getting a lot of questions right now and brief
  * sources to attach to the reply.
  */
 export async function getContext(message: string) {
-  const { matches, mode } = await retrieve(message, 4);
+  // Retrieve a few extra chunks so multi-part questions (e.g. "price and loan?")
+  // surface all relevant sections; only the top 3 are cited back.
+  const { matches, mode } = await retrieve(message, 6);
   return { matches, sources: toSources(matches), mode };
 }
 
