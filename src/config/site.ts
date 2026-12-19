@@ -22,6 +22,12 @@ export const siteConfig = {
 
   isPlaceholderData: true,
 
+  // The engineer who built this portfolio demo.
+  author: {
+    name: "Shiva Naga Vardhini Nalleda",
+    portfolio: "https://vardhininalleda.github.io",
+  },
+
   contact: {
     phone: "+91 90000 00000",
     email: "sales@vanabhoomi.example",

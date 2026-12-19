@@ -10,7 +10,7 @@ export function Hero() {
   const startingPrice = Math.min(...configurations.map((c) => c.totalPrice));
 
   return (
-    <section id="top" className="relative isolate min-h-[92vh] w-full">
+    <section id="top" className="relative isolate min-h-[84vh] w-full">
       {/* Background scene */}
       <PlaceholderVisual
         variant="aerial"
@@ -20,7 +20,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/40 to-background" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,hsl(var(--primary)/0.14),transparent_55%)]" />
 
-      <div className="mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-28 sm:px-6">
+      <div className="mx-auto flex min-h-[84vh] w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-16 sm:px-6">
         <div className="max-w-2xl">
           <Badge variant="accent" className="mb-5 gap-1.5">
             <MapPin className="size-3.5" />

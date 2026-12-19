@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Menu, X, Phone, Trees } from "lucide-react";
+import { Menu, X, Phone, Trees, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -29,10 +29,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
+        "sticky top-0 z-30 transition-colors duration-300",
         scrolled
           ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
+          : "border-b border-transparent bg-background/60 backdrop-blur-sm",
       )}
     >
       <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -56,6 +56,15 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
+          <a
+            href={siteConfig.author.portfolio}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          >
+            Portfolio
+            <ExternalLink className="size-3.5" />
+          </a>
         </div>
 
         <div className="hidden items-center gap-2 sm:flex">
@@ -100,6 +109,16 @@ export function Navbar() {
               {l.label}
             </a>
           ))}
+          <a
+            href={siteConfig.author.portfolio}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-1.5 rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            Portfolio
+            <ExternalLink className="size-3.5" />
+          </a>
           <div className="flex gap-2 pt-2">
             <Button asChild variant="outline" size="sm" className="flex-1">
               <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}>

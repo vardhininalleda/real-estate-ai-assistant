@@ -1,3 +1,4 @@
+import { TopBanner } from "@/components/site/top-banner";
 import { Navbar } from "@/components/site/navbar";
 import { Hero } from "@/components/site/hero";
 import { Overview } from "@/components/site/overview";
@@ -13,6 +14,7 @@ import { ChatWidget } from "@/components/chatbot/chat-widget";
 export default function Home() {
   return (
     <>
+      <TopBanner />
       <Navbar />
       <main>
         <Hero />
